@@ -21,33 +21,35 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { getNumbersAndSum } from './numberStorage.js';
+
         const numberInput = document.getElementById('numberInput');
         const addButton = document.getElementById('addButton');
         const numberList = document.getElementById('numberList');
         const totalSum = document.getElementById('totalSum');
-    
-        let enteredNumbers = [];
-        let sum = 0;
-    
+
+        function render(result) {
+        numberList.textContent = result.numbers.join(' + ');
+        totalSum.textContent = result.sum;
+        }
+
+        render(getNumbersAndSum(localStorage));
+
         addButton.addEventListener('click', function () {
-            const number = numberInput.value.trim();
+        const number = numberInput.value.trim();
 
-            // Check if input is a valid integer (no decimals, no empty input)
-            if (!/^-?\d+$/.test(number)) { 
-                alert('Please enter a valid integer.');
-                return;
-            }
+        if (!/^-?\d+$/.test(number)) {
+        alert('Please enter a valid integer.');
+        return;
+        }
 
-            const numValue = parseInt(number, 10);
-            enteredNumbers.push(numValue);
-            sum += numValue;
+        const numValue = parseInt(number, 10);
+        const result = getNumbersAndSum(localStorage, numValue);
+        render(result);
 
-            numberList.textContent = enteredNumbers.join(' + ');
-            totalSum.textContent = sum;
-
-            numberInput.value = '';
-            numberInput.focus();
+        numberInput.value = '';
+        numberInput.focus();
         });
     </script>
 </body>
